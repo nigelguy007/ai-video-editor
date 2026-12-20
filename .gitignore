@@ -1,0 +1,30 @@
+# Media, transcripts, renders: Google Drive only, never Git
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.srt
+*.vtt
+transcript*.tsv
+transcript*.json
+section.wav
+
+# Temporary working files
+tmp/
+work/
+out/
+dl/
+
+# Credentials and tokens
+.env
+.env.*
+*token*
+*credentials*
+client_secret*
+*.pem
+*.key

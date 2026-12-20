@@ -36,3 +36,13 @@ For initial setup, use a short, non-sensitive clip. Download it, inspect it with
 For normal edits, trim dead air and false starts without rushing the delivery. Add readable captions timed to the edited audio and flag uncertain words. Keep any approved music below the voice. Default to a 1080 × 1920 MP4 preview unless the user requests another format.
 
 For each export, report the filename, runtime, private Drive link, checks actually run, and timestamps the user should review. A decode check does not verify caption timing, cut quality, or sound balance. Wait for the user's review before marking a preview final. If a check fails, name the failing step and what is needed to proceed.
+
+Cloud setup (non-secret)
+
+- Drive folder: AI Video Editor, folder id 10c2t6v-jkE67hcX56L-gV6ZxGXm4y3Uq, with subfolders Raw/, References/ and Done/. Folder ids are not secrets; access is still controlled by Drive permissions.
+- At the start of each cloud session, run scripts/setup-cloud.sh. It installs only what is missing: ffmpeg and ffprobe, and faster-whisper (CPU, int8, model base.en). It does not install Remotion, HyperFrames or yt-dlp. It pins av below 17 because newer versions break faster-whisper audio decoding. Fetching the Whisper model needs huggingface.co.
+- Use the Drive connector in the session. Download writes real MP4 bytes into the session's tool-results folder; copy the file into a new, empty working directory outside the repository before use. Upload by file reference from a path on disk. A hook in this environment blocks tool inputs over 1 MB, so connector uploads larger than about 650 KB fail. For larger exports, use the browser-authenticated Drive API with the drive.file scope and a resumable upload, and ask first.
+- Before the first transfer in a session, read the permissions of AI Video Editor, Raw/, References/ and Done/. If any shows link sharing or any viewer other than the owner, stop and ask the user for an approved private folder. Do not change sharing yourself.
+- scripts/roundtrip-test.sh <input.mp4> <outdir> [preview-name] runs ffprobe, a timestamped local transcript, a 1080 × 1920 preview render and a decode check. Keep <outdir> outside the repository.
+- The Whisper base.en model is weak on fast or noisy speech. Flag uncertain caption words and consider the small.en model for real edits.
+- Footage, audio, transcripts, previews and credentials never go in Git; .gitignore enforces this, but still check the staged file list before every commit.
